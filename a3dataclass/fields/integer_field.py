@@ -1,9 +1,9 @@
-from typing import List, Any
+from typing import Any
 
-from a3dataclass.errors import ValidationError
 from a3dataclass import validators
-from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.errors import ValidationError
+from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.fields.utils import set_nonempty_kv
 
 
@@ -12,7 +12,7 @@ class IntegerField(AbstractField[int]):
         self,
         min_value: int | None = None,
         max_value: int | None = None,
-        choices: List[int] | None = None,
+        choices: list[int] | None = None,
         *args,
         **kwargs,
     ):

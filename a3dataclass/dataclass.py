@@ -1,11 +1,12 @@
-from typing import Dict, Type
 import copy
+from typing import Any, cast
 
 from a3py.practical.dynamic import find_all_subclasses
 from a3py.simplified.case import snake2camel
+
+from a3dataclass.constants import JsonType
 from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.fields.list_field import ListField
-from a3dataclass.constants import JsonType
 
 
 class DataclassMetaClass(type):
@@ -17,19 +18,21 @@ class DataclassMetaClass(type):
 
         # `field_name_set`: subclass's field first, if parent class has the same field, it will be ignored
         field_name_set = set()
-        fields = dict()
+        fields = {}
         for field_name, field_instance in attrs.items():
             if isinstance(field_instance, AbstractField):
                 field_name_set.add(field_name)
                 fields[field_name] = field_instance
 
         # new class
-        new_cls = super().__new__(mcs, name, bases, attrs, **kwargs)
+        new_cls = cast(
+            "type[Dataclass]", super().__new__(mcs, name, bases, attrs, **kwargs)
+        )
 
         # parent fields
         mro_models = new_cls.mro()
         if len(mro_models) > 3:
-            parent_models = list()
+            parent_models = []
             for kls in mro_models[1:-2]:
                 if issubclass(kls, Dataclass) and kls != Dataclass:
                     parent_models.append(kls)
@@ -37,24 +40,24 @@ class DataclassMetaClass(type):
             for parent in parent_models:
                 parent_fields = parent.get_fields()
 
-                for name, field in parent_fields.items():
-                    new_field = copy.deepcopy(field)
-                    new_field.contribute_to_cls(new_cls, name)
-                    if name not in field_name_set:
-                        fields[name] = new_field
-                        field_name_set.add(name)
+                for pf_name, pf_field in parent_fields.items():
+                    new_field = copy.deepcopy(pf_field)
+                    new_field.contribute_to_cls(new_cls, pf_name)
+                    if pf_name not in field_name_set:
+                        fields[pf_name] = new_field
+                        field_name_set.add(pf_name)
 
         # set private _fields
-        setattr(new_cls, "_fields", fields)
+        new_cls._fields = fields
         return new_cls
 
 
 class Dataclass(metaclass=DataclassMetaClass):
-    _fields: Dict[str, AbstractField]
+    _fields: dict[str, AbstractField]
     _has_full_cleaned: bool
 
     @classmethod
-    def get_fields(cls) -> Dict[str, AbstractField]:
+    def get_fields(cls) -> dict[str, AbstractField]:
         return cls._fields
 
     def __init__(self, **kwargs):
@@ -87,7 +90,6 @@ class Dataclass(metaclass=DataclassMetaClass):
             ValidationError: If something is invalid.
 
         """
-        pass
 
     def full_clean(self):
         if not self._has_full_cleaned:
@@ -99,7 +101,7 @@ class Dataclass(metaclass=DataclassMetaClass):
         if not self._has_full_cleaned:
             self.full_clean()
 
-        rd = dict()
+        rd = {}
         for field_name, field_instance in self.get_fields().items():
             value = getattr(self, field_name, None)
             rd[field_name] = field_instance.to_json(value)
@@ -108,8 +110,8 @@ class Dataclass(metaclass=DataclassMetaClass):
 
     @classmethod
     def generate_openapi_document(cls) -> dict:
-        required_list = list()
-        properties = dict()
+        required_list = []
+        properties = {}
 
         for field_name, field_instance in cls.get_fields().items():
             if field_instance.is_required():
@@ -125,7 +127,7 @@ class Dataclass(metaclass=DataclassMetaClass):
 
     @classmethod
     def generate_meta_document(cls) -> dict:
-        fields = dict()
+        fields = {}
 
         for field_name, field_instance in cls.get_fields().items():
             fields[field_name] = field_instance.generate_meta_document()
@@ -134,26 +136,28 @@ class Dataclass(metaclass=DataclassMetaClass):
 
     @classmethod
     def build_variant_model_class_from_meta_document(
-        cls, document: Dict[str, Dict], class_name: str | None = None
-    ) -> Type["Dataclass"]:
+        cls, document: dict[str, dict], class_name: str | None = None
+    ) -> type["Dataclass"]:
         document = copy.deepcopy(document)
-        fields = dict()
+        fields = {}
         for field_name, meta_document in document["fields"].items():
             instance = _get_field_instance_by_meta(cls, meta_document)
             fields[field_name] = instance
 
         class_name = class_name or "Variant"
-        variant: Type["Dataclass"] = type(class_name, (cls,), dict())
-        setattr(variant, "_fields", fields)
+        variant: type[Dataclass] = type(class_name, (cls,), {})
+        variant._fields = fields
         return variant
 
 
-_all_inner_fields_classes: Dict[str, Type] = dict()
+_all_inner_fields_classes: dict[str, type[AbstractField[Any]]] = {}
 
 
-def _get_all_inner_field_class() -> Dict:
+def _get_all_inner_field_class() -> dict[str, type[AbstractField[Any]]]:
     if len(_all_inner_fields_classes) == 0:
-        field_class_list = find_all_subclasses("a3dataclass.models", AbstractField)
+        field_class_list = find_all_subclasses(
+            "a3dataclass.models", cast("type[AbstractField[Any]]", AbstractField)
+        )
         for field_class in field_class_list:
             _all_inner_fields_classes[field_class.__name__] = field_class
 
@@ -161,7 +165,7 @@ def _get_all_inner_field_class() -> Dict:
 
 
 def _get_field_instance_by_meta(
-    base: Type["Dataclass"], meta_document: dict
+    base: type["Dataclass"], meta_document: dict
 ) -> AbstractField:
     inner_classes = _get_all_inner_field_class()
 

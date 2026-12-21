@@ -1,9 +1,10 @@
-from typing import Type, TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING, TypeVar
 
 from a3py.simplified.case import camel2snake
+
+from a3dataclass.constants import JsonType, OpenAPIFormat
 from a3dataclass.errors import ValidationError
 from a3dataclass.fields.abstract_field import AbstractField
-from a3dataclass.constants import JsonType, OpenAPIFormat
 
 if TYPE_CHECKING:
     from a3dataclass.dataclass import Dataclass
@@ -12,7 +13,7 @@ T = TypeVar("T", bound="Dataclass")
 
 
 class ObjectField(AbstractField[T]):
-    def __init__(self, model_class: Type[T], *args, **kwargs):
+    def __init__(self, model_class: type[T], *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._model_class = model_class
 
@@ -27,7 +28,7 @@ class ObjectField(AbstractField[T]):
                 obj_instance = self._model_class(**value)
             except ValidationError as e:
                 e.set_parent(self.get_field_name())
-                raise e
+                raise
         else:
             raise ValidationError(
                 self.get_field_name(),
@@ -38,7 +39,7 @@ class ObjectField(AbstractField[T]):
             obj_instance.full_clean()
         except ValidationError as e:
             e.set_parent(self.get_field_name())
-            raise e
+            raise
 
         return obj_instance
 

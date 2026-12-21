@@ -1,7 +1,7 @@
 [project]
 name = "a3dataclass"
 version = "0.1.0"
-description = "Add your description here"
+description = "a3dataclass is a library for JSON modeling, strict validation, and OpenAPI generation."
 readme = "README.md"
 requires-python = ">=3.11"
 classifiers = [
@@ -25,7 +25,22 @@ dev = [
   "ruff>=0.17.8",
 ]
 
+[tool.mypy]
+packages = [ "a3dataclass", "tests" ]
+disable_error_code = []
+
 [tool.poe]
 executor.type = "uv"
 tasks.format.sequence = [ { cmd = "ruff format" }, { cmd = "pyproject-fmt pyproject.toml" } ]
 tasks.format.help = "Format code with ruff, format pyproject.toml"
+tasks.lint.sequence = [ { cmd = "ruff check --fix" }, { cmd = "mypy" } ]
+tasks.lint.help = "Run ruff and mypy checks"
+tasks.coverage.sequence = [
+  "format",
+  "lint",
+  { cmd = "coverage erase" },
+  { cmd = "coverage run --branch -m unittest discover" },
+  { cmd = "coverage html" },
+  { cmd = "python -m webbrowser ./htmlcov/index.html" },
+]
+tasks.coverage.help = "Format, lint, run tests with coverage, and open the HTML report"

@@ -1,9 +1,9 @@
-from typing import Any, List
+from typing import Any
 
-from a3dataclass.errors import ValidationError
 from a3dataclass import validators
-from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.errors import ValidationError
+from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.fields.utils import set_nonempty_kv
 
 
@@ -12,7 +12,7 @@ class CharField(AbstractField[str]):
         self,
         min_length: int | None = None,
         max_length: int | None = None,
-        choices: List[str] | None = None,
+        choices: list[str] | None = None,
         pattern: str | None = None,
         *args,
         **kwargs,

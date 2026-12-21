@@ -1,11 +1,10 @@
 import abc
-from typing import Any, Union
 from decimal import Decimal
+from typing import Any
 
 from .validator_errors import ValidatorError
 
-
-Number = Union[float, int, Decimal]
+Number = float | int | Decimal
 
 
 class AbstractIntLimitValidator(abc.ABC):
