@@ -29,6 +29,9 @@ dev = [
 packages = [ "a3dataclass", "tests" ]
 disable_error_code = []
 
+[tool.coverage]
+run.source = [ "a3dataclass" ]
+
 [tool.poe]
 executor.type = "uv"
 tasks.format.sequence = [ { cmd = "ruff format" }, { cmd = "pyproject-fmt pyproject.toml" } ]
