@@ -22,6 +22,7 @@ dev = [
   "mypy>=2.5",
   "poethepoet>=0.49",
   "pyproject-fmt>=2.31.6",
+  "pyright>=1.1.414",
   "ruff>=0.17.8",
 ]
 
@@ -47,3 +48,26 @@ tasks.coverage.sequence = [
   { cmd = "python -m webbrowser ./htmlcov/index.html" },
 ]
 tasks.coverage.help = "Format, lint, run tests with coverage, and open the HTML report"
+tasks.test-py311.cmd = "python -m unittest"
+tasks.test-py311.executor = { isolated = true, python = "3.11", no-group = "dev" }
+tasks.test-py311.help = "Run unit tests on Python 3.11"
+tasks.test-py312.cmd = "python -m unittest"
+tasks.test-py312.executor = { isolated = true, python = "3.12", no-group = "dev" }
+tasks.test-py312.help = "Run unit tests on Python 3.12"
+tasks.test-py313.cmd = "python -m unittest"
+tasks.test-py313.executor = { isolated = true, python = "3.13", no-group = "dev" }
+tasks.test-py313.help = "Run unit tests on Python 3.13"
+tasks.test-py314.cmd = "python -m unittest"
+tasks.test-py314.executor = { isolated = true, python = "3.14", no-group = "dev" }
+tasks.test-py314.help = "Run unit tests on Python 3.14"
+tasks.test-py315.cmd = "python -m unittest"
+tasks.test-py315.executor = { isolated = true, python = "3.15", no-group = "dev" }
+tasks.test-py315.help = "Run unit tests on Python 3.15"
+tasks.test-all.sequence = [
+  "test-py311",
+  "test-py312",
+  "test-py313",
+  "test-py314",
+  "test-py315",
+]
+tasks.test-all.help = "Run unit tests across all supported Python versions"

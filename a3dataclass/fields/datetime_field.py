@@ -18,12 +18,12 @@ class DateTimeField(AbstractField[datetime]):
             return datetime(year=value.year, month=value.month, day=value.day)
 
         try:
-            if Config.DateTimeUTC:
+            if Config.UseUTC:
                 return self._normalize_aware(datetime.fromisoformat(str(value)))
             return datetime.strptime(str(value), Config.DateTimeFormat)
         except ValueError:
             expected_format = (
-                "ISO 8601 / RFC 3339" if Config.DateTimeUTC else Config.DateTimeFormat
+                "ISO 8601 / RFC 3339" if Config.UseUTC else Config.DateTimeFormat
             )
             raise ValidationError(
                 self.get_field_name(),
@@ -32,14 +32,14 @@ class DateTimeField(AbstractField[datetime]):
 
     @staticmethod
     def _normalize_aware(value: datetime) -> datetime:
-        if Config.DateTimeUTC and value.tzinfo is not None:
+        if Config.UseUTC and value.tzinfo is not None:
             return value.astimezone(UTC)
         return value
 
     def to_json(self, cleaned_value: datetime | None) -> str | None:
         if cleaned_value is None:
             return None
-        if Config.DateTimeUTC:
+        if Config.UseUTC:
             if cleaned_value.tzinfo is None:
                 cleaned_value = cleaned_value.replace(tzinfo=UTC)
             else:

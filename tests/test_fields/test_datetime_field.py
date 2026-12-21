@@ -1,5 +1,6 @@
 import unittest
 from datetime import UTC, date, datetime, timedelta, timezone
+from typing import cast
 from unittest.mock import patch
 
 from a3dataclass import errors, models
@@ -39,28 +40,28 @@ class TestDateTimeField(unittest.TestCase):
         )
 
     def test_utc_mode(self):
-        self.assertFalse(Config.DateTimeUTC)
-        with patch.object(Config, "DateTimeUTC", True):
+        self.assertFalse(Config.UseUTC)
+        with patch.object(Config, "UseUTC", True):
             user = User()
 
             # ISO 8601 string with Z suffix
             user.created_time = "2021-01-01T12:00:00.177249Z"
-            self.assertEqual(user.created_time.tzinfo, UTC)
+            self.assertEqual(cast(datetime, user.created_time).tzinfo, UTC)
             self.assertEqual(
                 user.to_json()["created_time"], "2021-01-01T12:00:00.177249Z"
             )
 
             # ISO 8601 string with +08:00 offset is normalized to UTC
             user.created_time = "2021-01-01T20:00:00.177249+08:00"
-            self.assertEqual(user.created_time.tzinfo, UTC)
-            self.assertEqual(user.created_time.hour, 12)
+            self.assertEqual(cast(datetime, user.created_time).tzinfo, UTC)
+            self.assertEqual(cast(datetime, user.created_time).hour, 12)
             self.assertEqual(
                 user.to_json()["created_time"], "2021-01-01T12:00:00.177249Z"
             )
 
             # Legacy naive string is still accepted and treated as UTC on output
             user.created_time = "2021-01-01T12:00:00.177249"
-            self.assertIsNone(user.created_time.tzinfo)
+            self.assertIsNone(cast(datetime, user.created_time).tzinfo)
             self.assertEqual(
                 user.to_json()["created_time"], "2021-01-01T12:00:00.177249Z"
             )
@@ -92,4 +93,4 @@ class TestDateTimeField(unittest.TestCase):
                 user.created_time = "not-a-datetime"
             self.assertIn("ISO 8601 / RFC 3339", str(cm.exception))
 
-        self.assertFalse(Config.DateTimeUTC)
+        self.assertFalse(Config.UseUTC)

@@ -287,7 +287,3 @@ class TestDataclass(unittest.TestCase):
                 {"fields": {"x": {"class_name": "NotAField"}}}
             )
         self.assertIn("Unknown inner field class: NotAField", str(cm.exception))
-
-
-if __name__ == "__main__":
-    unittest.main()

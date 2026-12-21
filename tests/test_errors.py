@@ -65,7 +65,3 @@ class TestValidationError(unittest.TestCase):
         self.assertEqual(
             str(cm.exception), "boxes[1].items[1].code: Enter a valid value."
         )
-
-
-if __name__ == "__main__":
-    unittest.main()

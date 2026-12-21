@@ -22,8 +22,10 @@ class TestValueValidators(unittest.TestCase):
     def test_abstract_limit_validator_not_implemented(self):
         validator = validators.MinValueValidator(1)
         with self.assertRaises(NotImplementedError):
-            AbstractIntLimitValidator._clean(validator, 1)
+            AbstractIntLimitValidator._clean(validator, 1)  # pyright: ignore[reportAbstractUsage]
         with self.assertRaises(NotImplementedError):
-            AbstractIntLimitValidator._check_if_valid(validator, 1, 1)
+            AbstractIntLimitValidator._check_if_valid(  # pyright: ignore[reportAbstractUsage]
+                validator, 1, 1
+            )
         with self.assertRaises(NotImplementedError):
-            AbstractIntLimitValidator._get_error_message(validator, 1)
+            AbstractIntLimitValidator._get_error_message(validator, 1)  # pyright: ignore[reportAbstractUsage]

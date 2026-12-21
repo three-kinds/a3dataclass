@@ -24,13 +24,13 @@ class TestAbstractField(unittest.TestCase):
     def test_abstract_methods_raise_not_implemented(self):
         field = _ConcreteField()
         with self.assertRaises(NotImplementedError):
-            AbstractField._cast_to_python(field, "value")
+            AbstractField._cast_to_python(field, "value")  # pyright: ignore[reportAbstractUsage]
         with self.assertRaises(NotImplementedError):
-            AbstractField.to_json(field, "value")
+            AbstractField.to_json(field, "value")  # pyright: ignore[reportAbstractUsage]
         with self.assertRaises(NotImplementedError):
-            AbstractField._get_json_type(field)
+            AbstractField._get_json_type(field)  # pyright: ignore[reportAbstractUsage]
         with self.assertRaises(NotImplementedError):
-            AbstractField._get_openapi_format(field)
+            AbstractField._get_openapi_format(field)  # pyright: ignore[reportAbstractUsage]
 
     def test_field_name_and_contribute_to_cls(self):
         field = models.CharField()
@@ -88,7 +88,3 @@ class TestAbstractField(unittest.TestCase):
         set_nonempty_kv(d, "false", False)
         set_nonempty_kv(d, "value", "x")
         self.assertEqual(d, {"zero": 0, "false": False, "value": "x"})
-
-
-if __name__ == "__main__":
-    unittest.main()
