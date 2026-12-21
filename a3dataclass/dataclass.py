@@ -148,8 +148,7 @@ class Dataclass(metaclass=DataclassMetaClass):
             fields[field_name] = instance
 
         class_name = class_name or "Variant"
-        variant: type[Dataclass] = type(class_name, (cls,), {})
-        variant._fields = fields
+        variant: type[Dataclass] = type(class_name, (cls,), dict(fields))
         return variant
 
 

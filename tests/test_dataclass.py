@@ -222,10 +222,14 @@ class TestDataclass(unittest.TestCase):
 
         with patch.dict(_all_inner_fields_classes, {}, clear=True):
             # First build populates the inner field class cache
-            variant_user_cls = User.build_variant_model_class_from_meta_document(meta)
+            variant_user_cls = (
+                models.Dataclass.build_variant_model_class_from_meta_document(meta)
+            )
             # Second build reuses the populated cache
-            named_user_cls = User.build_variant_model_class_from_meta_document(
-                meta, class_name="NamedUser"
+            named_user_cls = (
+                models.Dataclass.build_variant_model_class_from_meta_document(
+                    meta, class_name="NamedUser"
+                )
             )
 
         self.assertEqual(variant_user_cls.__name__, "Variant")
@@ -280,6 +284,27 @@ class TestDataclass(unittest.TestCase):
                 tags=[1],
                 address={"city": "Shanghai", "zip_code": "abc"},
             )
+
+    def test_build_variant_uses_rebuilt_descriptors(self):
+        class User(models.Dataclass):
+            name = models.CharField(min_length=2)
+
+        meta = User.generate_meta_document()
+        meta["fields"]["name"]["min_length"] = 5
+        meta["fields"]["age"] = {"class_name": "IntegerField", "min_value": 18}
+
+        for base_cls in (models.Dataclass, User):
+            with self.subTest(base_cls=base_cls):
+                variant_cls = base_cls.build_variant_model_class_from_meta_document(
+                    meta
+                )
+                user = variant_cls(name="Alice", age="20")
+                self.assertEqual(user.to_json(), {"name": "Alice", "age": 20})
+
+                with self.assertRaises(errors.ValidationError):
+                    variant_cls(name="Bob", age=20)
+                with self.assertRaises(errors.ValidationError):
+                    variant_cls(name="Alice", age=15)
 
     def test_unknown_inner_field_class(self):
         with self.assertRaises(AssertionError) as cm:
