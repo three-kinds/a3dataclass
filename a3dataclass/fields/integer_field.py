@@ -57,10 +57,10 @@ class IntegerField(AbstractField[int]):
         return cleaned_value
 
     def _get_json_type(self) -> str:
-        return JsonType.Number
+        return JsonType.Integer
 
     def _get_openapi_format(self) -> str:
-        return OpenAPIFormat.Long
+        return OpenAPIFormat.Int64
 
     def generate_openapi_document(self) -> dict:
         od = super().generate_openapi_document()

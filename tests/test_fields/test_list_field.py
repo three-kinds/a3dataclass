@@ -37,3 +37,54 @@ class TestListField(unittest.TestCase):
 
         user.score_list = None
         self.assertEqual(user.to_json()["score_list"], None)
+
+    def test_default_options_and_length_validators(self):
+        class _User(models.Dataclass):
+            values = models.ListField(models.IntegerField(), required=False)
+
+        user = _User()
+        # unique=False by default allows duplicates
+        user.values = [1, 1, 2]
+        self.assertEqual(user.values, [1, 1, 2])
+        self.assertEqual(
+            user.to_json()["values"],
+            [1, 1, 2],
+        )
+
+        user.values = []
+        self.assertEqual(user.values, [])
+
+        limited_user = User()
+        with self.assertRaises(errors.ValidationError):
+            limited_user.score_list = []
+        with self.assertRaises(errors.ValidationError):
+            limited_user.score_list = ["1", "2", "3", "4"]
+
+    def test_generate_openapi_document(self):
+        self.assertEqual(
+            User.generate_openapi_document()["properties"]["score_list"],
+            {
+                "type": "array",
+                "items": {"type": "integer", "format": "int64"},
+                "minItems": 1,
+                "maxItems": 3,
+                "uniqueItems": True,
+            },
+        )
+
+        field = models.ListField(models.CharField())
+        self.assertEqual(
+            field.generate_openapi_document(),
+            {
+                "type": "array",
+                "items": {"type": "string"},
+            },
+        )
+
+    def test_generate_meta_document(self):
+        meta = User.generate_meta_document()["fields"]["score_list"]
+        self.assertEqual(meta["class_name"], "ListField")
+        self.assertEqual(meta["min_length"], 1)
+        self.assertEqual(meta["max_length"], 3)
+        self.assertEqual(meta["unique"], True)
+        self.assertEqual(meta["element_field_meta"]["class_name"], "IntegerField")

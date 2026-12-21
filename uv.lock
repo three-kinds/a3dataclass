@@ -24,7 +24,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "a3py", specifier = "==1.0.0" }]
+requires-dist = [{ name = "a3py", specifier = "==1.0.1" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -37,14 +37,14 @@ dev = [
 
 [[package]]
 name = "a3py"
-version = "1.0.0"
+version = "1.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ujson" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/83/be/77cee5ffa222e959d702fe1db7f054b61f3e691dc49159a0cac7df18ab7d/a3py-1.0.0.tar.gz", hash = "sha256:144090f17821e6c2a2facb07080b6aaffea8f771b5365c96338c9040281f9a90", size = 10793, upload-time = "2026-12-21T03:45:22.542Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/a7/2e86ac2e52f811fffed9e7294073d927c0fc1f2e9d3da827b80ed359ebb0/a3py-1.0.1.tar.gz", hash = "sha256:f2721f51e3c99015e9d7c88ff446051136c61a76ac08befff5490f24a7412d76", size = 10848, upload-time = "2026-12-21T10:24:54.572Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1b/1d/0ff799ef387e616cc89b2c7083e438e761c0f599b2e6569c61206e048276/a3py-1.0.0-py3-none-any.whl", hash = "sha256:54f345ae92c53ba2dd59907589f43a5831e999e40b5c1fd0713f40c30149a11b", size = 9371, upload-time = "2026-12-21T03:45:21.293Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/a9/66f2273a0c39509a124aa58c6ee1fc77da718779234a3c739d8436914af5/a3py-1.0.1-py3-none-any.whl", hash = "sha256:e97277c05b774b0570a5ba3cd1c153ed845e51bb3bdf2486fc4dd5560c040386", size = 9484, upload-time = "2026-12-21T10:24:52.969Z" },
 ]
 
 [[package]]

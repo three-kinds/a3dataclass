@@ -119,11 +119,14 @@ class Dataclass(metaclass=DataclassMetaClass):
 
             properties[field_name] = field_instance.generate_openapi_document()
 
-        return {
+        od = {
             "type": JsonType.Object,
             "properties": properties,
-            "required": required_list,
         }
+        if required_list:
+            od["required"] = required_list
+
+        return od
 
     @classmethod
     def generate_meta_document(cls) -> dict:

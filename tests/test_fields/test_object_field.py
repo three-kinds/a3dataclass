@@ -39,3 +39,46 @@ class TestObjectField(unittest.TestCase):
         )
         user.country = None
         self.assertEqual(user.to_json()["country"], None)
+
+    def test_invalid_nested_dict(self):
+        user = User()
+
+        # Invalid field value inside dict raises during model __init__
+        with self.assertRaises(errors.ValidationError) as cm:
+            user.country = {"name": "USA", "birthday": "invalid"}
+        self.assertEqual(
+            str(cm.exception),
+            'country.birthday: Value "invalid" must has the correct format '
+            "(%Y-%m-%d)，and must be a valid date.",
+        )
+
+        # Missing required field inside dict raises during nested full_clean()
+        with self.assertRaises(errors.ValidationError) as cm:
+            user.country = {"name": "USA"}
+        self.assertEqual(str(cm.exception), "country.birthday: This field is required.")
+
+        # Neither a dict nor an instance of the model class
+        with self.assertRaises(errors.ValidationError) as cm:
+            user.country = 123  # type: ignore
+        self.assertIn("Value must be a dict or type Country", str(cm.exception))
+
+    def test_generate_openapi_document(self):
+        self.assertEqual(
+            User.generate_openapi_document()["properties"]["country"],
+            {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "birthday": {"type": "string", "format": "date"},
+                },
+                "required": ["name", "birthday"],
+            },
+        )
+
+    def test_generate_meta_document(self):
+        meta = User.generate_meta_document()["fields"]["country"]
+        self.assertEqual(meta["class_name"], "ObjectField")
+        self.assertEqual(meta["model_class_name"], "country")
+        self.assertEqual(
+            list(meta["model_class_meta"]["fields"].keys()), ["name", "birthday"]
+        )

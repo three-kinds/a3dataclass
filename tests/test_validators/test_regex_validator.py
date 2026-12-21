@@ -62,3 +62,12 @@ class T(unittest.TestCase):
         self.assertIn(error_message, str(e.exception))
         # success
         user.password = "abc123"
+
+    def test_default_arguments(self):
+        validator = validators.RegexValidator()
+        validator("anything")
+
+        inverse_validator = validators.RegexValidator(inverse_match=True)
+        with self.assertRaises(validators.ValidatorError) as cm:
+            inverse_validator("anything")
+        self.assertEqual(str(cm.exception), "Enter a valid value.")

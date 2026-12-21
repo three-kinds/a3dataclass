@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING, TypeVar
 
 from a3py.simplified.case import camel2snake
 
-from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.constants import JsonType
 from a3dataclass.errors import ValidationError
 from a3dataclass.fields.abstract_field import AbstractField
 
@@ -51,8 +51,8 @@ class ObjectField(AbstractField[T]):
     def _get_json_type(self) -> str:
         return JsonType.Object
 
-    def _get_openapi_format(self) -> str:
-        return OpenAPIFormat.Object
+    def _get_openapi_format(self) -> str | None:
+        return None
 
     def generate_openapi_document(self) -> dict:
         od = super().generate_openapi_document()

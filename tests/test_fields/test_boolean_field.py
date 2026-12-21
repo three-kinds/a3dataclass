@@ -20,9 +20,9 @@ class TestBooleanField(unittest.TestCase):
             user.is_active = v
             self.assertFalse(user.is_active)
 
-        for v in [True, False]:
+        for v in [True, False, 1, 0]:
             user.is_active = v
-            self.assertEqual(user.is_active, v)
+            self.assertEqual(user.is_active, bool(v))
 
         # failed
         with self.assertRaises(errors.ValidationError):
@@ -32,6 +32,12 @@ class TestBooleanField(unittest.TestCase):
         user = User()
         user.is_active = True
         self.assertEqual(user.to_json()["is_active"], True)
+
+    def test_generate_openapi_document(self):
+        self.assertEqual(
+            User.generate_openapi_document()["properties"]["is_active"],
+            {"type": "boolean"},
+        )
 
     def test_required(self):
         user = User()

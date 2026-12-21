@@ -1,4 +1,4 @@
-from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.constants import JsonType
 from a3dataclass.errors import ValidationError
 from a3dataclass.fields.abstract_field import AbstractField
 
@@ -29,5 +29,5 @@ class BooleanField(AbstractField[bool]):
     def _get_json_type(self) -> str:
         return JsonType.Boolean
 
-    def _get_openapi_format(self) -> str:
-        return OpenAPIFormat.Boolean
+    def _get_openapi_format(self) -> str | None:
+        return None

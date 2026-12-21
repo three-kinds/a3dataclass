@@ -1,7 +1,7 @@
 from typing import Any
 
 from a3dataclass import validators
-from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.constants import JsonType
 from a3dataclass.errors import ValidationError
 from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.fields.utils import T, set_nonempty_kv
@@ -72,17 +72,18 @@ class ListField(AbstractField[list[T]]):
     def _get_json_type(self) -> str:
         return JsonType.Array
 
-    def _get_openapi_format(self) -> str:
-        return OpenAPIFormat.Array
+    def _get_openapi_format(self) -> str | None:
+        return None
 
     def generate_openapi_document(self) -> dict:
         od = super().generate_openapi_document()
 
         od["items"] = self._element_field.generate_openapi_document()
 
-        set_nonempty_kv(od, "minLength", self._min_length)
-        set_nonempty_kv(od, "maxLength", self._max_length)
-        set_nonempty_kv(od, "uniqueItems", self._unique)
+        set_nonempty_kv(od, "minItems", self._min_length)
+        set_nonempty_kv(od, "maxItems", self._max_length)
+        if self._unique:
+            od["uniqueItems"] = True
 
         return od
 

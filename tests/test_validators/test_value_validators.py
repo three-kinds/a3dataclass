@@ -1,6 +1,7 @@
 import unittest
 
-from a3dataclass import errors, models
+from a3dataclass import errors, models, validators
+from a3dataclass.validators.abstract_limit_validator import AbstractIntLimitValidator
 
 
 class TestValueValidators(unittest.TestCase):
@@ -17,3 +18,12 @@ class TestValueValidators(unittest.TestCase):
 
         # success
         user.age = 18
+
+    def test_abstract_limit_validator_not_implemented(self):
+        validator = validators.MinValueValidator(1)
+        with self.assertRaises(NotImplementedError):
+            AbstractIntLimitValidator._clean(validator, 1)
+        with self.assertRaises(NotImplementedError):
+            AbstractIntLimitValidator._check_if_valid(validator, 1, 1)
+        with self.assertRaises(NotImplementedError):
+            AbstractIntLimitValidator._get_error_message(validator, 1)

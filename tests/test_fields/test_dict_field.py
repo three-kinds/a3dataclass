@@ -23,3 +23,9 @@ class TestDictField(unittest.TestCase):
         user = User()
         user.others = {}
         self.assertEqual(user.to_json()["others"], {})
+
+    def test_generate_openapi_document(self):
+        self.assertEqual(
+            User.generate_openapi_document()["properties"]["others"],
+            {"type": "object"},
+        )

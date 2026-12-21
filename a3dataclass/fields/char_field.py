@@ -1,7 +1,7 @@
 from typing import Any
 
 from a3dataclass import validators
-from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.constants import JsonType
 from a3dataclass.errors import ValidationError
 from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.fields.utils import set_nonempty_kv
@@ -55,8 +55,8 @@ class CharField(AbstractField[str]):
     def _get_json_type(self) -> str:
         return JsonType.String
 
-    def _get_openapi_format(self) -> str:
-        return OpenAPIFormat.String
+    def _get_openapi_format(self) -> str | None:
+        return None
 
     def generate_openapi_document(self) -> dict:
         od = super().generate_openapi_document()

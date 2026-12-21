@@ -29,3 +29,9 @@ class TestDateField(unittest.TestCase):
 
         user.birthday = None
         self.assertEqual(user.to_json()["birthday"], None)
+
+    def test_generate_openapi_document(self):
+        self.assertEqual(
+            User.generate_openapi_document()["properties"]["birthday"],
+            {"type": "string", "format": "date"},
+        )

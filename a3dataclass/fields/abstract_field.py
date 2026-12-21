@@ -105,18 +105,16 @@ class AbstractField(abc.ABC, Generic[T]):
         raise NotImplementedError()
 
     @abc.abstractmethod
-    def _get_openapi_format(self) -> str:
+    def _get_openapi_format(self) -> str | None:
         raise NotImplementedError()
 
     def is_required(self) -> bool:
         return self._required
 
     def generate_openapi_document(self) -> dict:
-        od = {
-            "type": self._get_json_type(),
-            "format": self._get_openapi_format(),
-        }
+        od = {"type": self._get_json_type()}
 
+        set_nonempty_kv(od, "format", self._get_openapi_format())
         set_nonempty_kv(od, "title", self._verbose_name)
         set_nonempty_kv(od, "description", self._description)
 
