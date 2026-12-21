@@ -1,0 +1,31 @@
+[project]
+name = "a3dataclass"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+  "a3py==1",
+]
+
+[dependency-groups]
+dev = [
+  "coverage>=7.18",
+  "mypy>=2.5",
+  "poethepoet>=0.49",
+  "pyproject-fmt>=2.31.6",
+  "ruff>=0.17.8",
+]
+
+[tool.poe]
+executor.type = "uv"
+tasks.format.sequence = [ { cmd = "ruff format" }, { cmd = "pyproject-fmt pyproject.toml" } ]
+tasks.format.help = "Format code with ruff, format pyproject.toml"
