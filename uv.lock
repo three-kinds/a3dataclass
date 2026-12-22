@@ -8,8 +8,7 @@ resolution-markers = [
 
 [[package]]
 name = "a3dataclass"
-version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "a3py" },
 ]
@@ -25,7 +24,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "a3py", specifier = "==1.0.1" }]
+requires-dist = [{ name = "a3py", specifier = ">=1.0.1,<2" }]
 
 [package.metadata.requires-dev]
 dev = [

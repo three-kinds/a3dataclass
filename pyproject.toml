@@ -1,8 +1,14 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = [ "setuptools>=61" ]
+
 [project]
 name = "a3dataclass"
-version = "0.1.0"
 description = "a3dataclass is a library for JSON modeling, strict validation, and OpenAPI generation."
 readme = "README.md"
+keywords = [ "dataclass", "json", "openapi", "schema", "validation" ]
+license = "MIT"
+authors = [ { name = "three-kinds", email = "3179158552@qq.com" } ]
 requires-python = ">=3.11"
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
@@ -11,10 +17,14 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
+dynamic = [ "version" ]
 dependencies = [
-  "a3py==1.0.1",
+  "a3py>=1.0.1,<2",
 ]
+urls.Homepage = "https://github.com/three-kinds/a3dataclass"
+urls.Source = "https://github.com/three-kinds/a3dataclass"
 
 [dependency-groups]
 dev = [
@@ -25,6 +35,11 @@ dev = [
   "pyright>=1.1.414",
   "ruff>=0.17.8",
 ]
+
+[tool.setuptools]
+packages.find.include = [ "a3dataclass*" ]
+package-data.a3dataclass = [ "py.typed" ]
+dynamic.version = { attr = "a3dataclass.__version__" }
 
 [tool.mypy]
 packages = [ "a3dataclass", "tests" ]
@@ -72,3 +87,9 @@ tasks.test-all.sequence = [
   "test-py315",
 ]
 tasks.test-all.help = "Run unit tests across all supported Python versions"
+tasks.clean.script = "poethepoet.scripts:rm('build', 'dist', '.egg', '*.egg-info', dry_run=_dry_run)"
+tasks.clean.help = "Remove build artifacts"
+tasks.build.deps = [ "clean" ]
+tasks.build.cmd = "uv build"
+tasks.build.executor = "simple"
+tasks.build.help = "Clean build artifacts and build source and wheel distributions"
