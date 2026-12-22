@@ -93,3 +93,7 @@ tasks.build.deps = [ "clean" ]
 tasks.build.cmd = "uv build"
 tasks.build.executor = "simple"
 tasks.build.help = "Clean build artifacts and build source and wheel distributions"
+tasks.publish.shell = "source ~/.envs/pypi.sh && uv publish --verbose"
+tasks.publish.interpreter = "bash"
+tasks.publish.executor = "simple"
+tasks.publish.help = "Publish built distributions to PyPI"
