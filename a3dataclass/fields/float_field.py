@@ -1,7 +1,8 @@
-from a3dataclass.errors import ValidationError
 from a3dataclass import validators
-from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.errors import ValidationError
+from a3dataclass.fields.abstract_field import AbstractField
+from a3dataclass.fields.utils import set_nonempty_kv
 
 
 class FloatField(AbstractField[float]):
@@ -44,6 +45,14 @@ class FloatField(AbstractField[float]):
 
     def _get_openapi_format(self) -> str:
         return OpenAPIFormat.Float
+
+    def generate_openapi_document(self) -> dict:
+        od = super().generate_openapi_document()
+
+        set_nonempty_kv(od, "minimum", self._min_value)
+        set_nonempty_kv(od, "maximum", self._max_value)
+
+        return od
 
     def generate_meta_document(self) -> dict:
         od = super().generate_meta_document()

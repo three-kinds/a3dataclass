@@ -1,9 +1,10 @@
-from typing import List, Any
+from decimal import Decimal
+from typing import Any
 
-from a3dataclass.errors import ValidationError
 from a3dataclass import validators
-from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.constants import JsonType, OpenAPIFormat
+from a3dataclass.errors import ValidationError
+from a3dataclass.fields.abstract_field import AbstractField
 from a3dataclass.fields.utils import set_nonempty_kv
 
 
@@ -12,7 +13,7 @@ class IntegerField(AbstractField[int]):
         self,
         min_value: int | None = None,
         max_value: int | None = None,
-        choices: List[int] | None = None,
+        choices: list[int] | None = None,
         *args,
         **kwargs,
     ):
@@ -46,6 +47,12 @@ class IntegerField(AbstractField[int]):
         if isinstance(value, int):
             return value
 
+        # Reject floats and decimals silently: int(1.5) == 1 would truncate the value
+        if isinstance(value, float | Decimal):
+            raise ValidationError(
+                self.get_field_name(), f'Value "{value}" is not a valid integer number.'
+            )
+
         try:
             return int(value)
         except (TypeError, ValueError):
@@ -57,10 +64,10 @@ class IntegerField(AbstractField[int]):
         return cleaned_value
 
     def _get_json_type(self) -> str:
-        return JsonType.Number
+        return JsonType.Integer
 
     def _get_openapi_format(self) -> str:
-        return OpenAPIFormat.Long
+        return OpenAPIFormat.Int64
 
     def generate_openapi_document(self) -> dict:
         od = super().generate_openapi_document()

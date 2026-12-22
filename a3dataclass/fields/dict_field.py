@@ -1,6 +1,6 @@
+from a3dataclass.constants import JsonType
 from a3dataclass.errors import ValidationError
 from a3dataclass.fields.abstract_field import AbstractField
-from a3dataclass.constants import JsonType, OpenAPIFormat
 
 
 class DictField(AbstractField[dict]):
@@ -21,5 +21,5 @@ class DictField(AbstractField[dict]):
     def _get_json_type(self) -> str:
         return JsonType.Object
 
-    def _get_openapi_format(self) -> str:
-        return OpenAPIFormat.Object
+    def _get_openapi_format(self) -> str | None:
+        return None

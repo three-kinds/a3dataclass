@@ -1,9 +1,9 @@
-from datetime import datetime, date
+from datetime import date, datetime
 
+from a3dataclass.config import Config
+from a3dataclass.constants import JsonType, OpenAPIFormat
 from a3dataclass.errors import ValidationError
 from a3dataclass.fields.abstract_field import AbstractField
-from a3dataclass.constants import JsonType, OpenAPIFormat
-from a3dataclass.config import Config
 
 
 class DateField(AbstractField[date]):
@@ -11,6 +11,9 @@ class DateField(AbstractField[date]):
         super().__set__(instance, value)
 
     def _cast_to_python(self, value: date | str) -> date:
+        if isinstance(value, datetime):
+            # datetime is a subclass of date: strip the time part
+            return value.date()
         if isinstance(value, date):
             return value
 

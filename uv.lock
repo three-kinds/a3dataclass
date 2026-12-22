@@ -8,8 +8,7 @@ resolution-markers = [
 
 [[package]]
 name = "a3dataclass"
-version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "a3py" },
 ]
@@ -20,11 +19,12 @@ dev = [
     { name = "mypy" },
     { name = "poethepoet" },
     { name = "pyproject-fmt" },
+    { name = "pyright" },
     { name = "ruff" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "a3py", specifier = "==1.0.0" }]
+requires-dist = [{ name = "a3py", specifier = ">=1.0.1,<2" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -32,19 +32,20 @@ dev = [
     { name = "mypy", specifier = ">=2.5" },
     { name = "poethepoet", specifier = ">=0.49" },
     { name = "pyproject-fmt", specifier = ">=2.31.6" },
+    { name = "pyright", specifier = ">=1.1.414" },
     { name = "ruff", specifier = ">=0.17.8" },
 ]
 
 [[package]]
 name = "a3py"
-version = "1.0.0"
+version = "1.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ujson" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/83/be/77cee5ffa222e959d702fe1db7f054b61f3e691dc49159a0cac7df18ab7d/a3py-1.0.0.tar.gz", hash = "sha256:144090f17821e6c2a2facb07080b6aaffea8f771b5365c96338c9040281f9a90", size = 10793, upload-time = "2026-12-21T03:45:22.542Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/a7/2e86ac2e52f811fffed9e7294073d927c0fc1f2e9d3da827b80ed359ebb0/a3py-1.0.1.tar.gz", hash = "sha256:f2721f51e3c99015e9d7c88ff446051136c61a76ac08befff5490f24a7412d76", size = 10848, upload-time = "2026-12-21T10:24:54.572Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1b/1d/0ff799ef387e616cc89b2c7083e438e761c0f599b2e6569c61206e048276/a3py-1.0.0-py3-none-any.whl", hash = "sha256:54f345ae92c53ba2dd59907589f43a5831e999e40b5c1fd0713f40c30149a11b", size = 9371, upload-time = "2026-12-21T03:45:21.293Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/a9/66f2273a0c39509a124aa58c6ee1fc77da718779234a3c739d8436914af5/a3py-1.0.1-py3-none-any.whl", hash = "sha256:e97277c05b774b0570a5ba3cd1c153ed845e51bb3bdf2486fc4dd5560c040386", size = 9484, upload-time = "2026-12-21T10:24:52.969Z" },
 ]
 
 [[package]]
@@ -426,6 +427,15 @@ wheels = [
 ]
 
 [[package]]
+name = "nodeenv"
+version = "1.12.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/e6/99/d27cfc9518f49e4cbc25c683ec7cf8704a9d31311341c291c0e78ddf791b/nodeenv-1.12.0.tar.gz", hash = "sha256:4ea7f88339310afebc3253f2c7a91b94bacf97d73a36a5c108962abdfaca501e", size = 131292, upload-time = "2026-10-31T19:03:18.847Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2d/6a/8a9ac7d5e2f7cf53c459bfef90ebc17a2f8cd54b665af96799d4c534840e/nodeenv-1.12.0-py3-none-any.whl", hash = "sha256:80644d65c10cc2be12e3e4b54b3367ff288c7ad24ae75c2dcc65454fc7449d4d", size = 39442, upload-time = "2026-10-31T19:03:17.427Z" },
+]
+
+[[package]]
 name = "pathspec"
 version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
@@ -481,6 +491,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/71/f1/24061ee84d07ff39e817a4fb0f2f2052004338d8578d309f2e8c8d9ed623/pyproject_fmt-2.31.6-pp311-pypy311_pp73-macosx_11_0_arm64.whl", hash = "sha256:b085a67f522003ed767df5e91819be356442fef8fd9ef30706a56f775cd5c6a2", size = 1447905, upload-time = "2026-12-15T02:43:04.859Z" },
     { url = "https://files.pythonhosted.org/packages/f6/7b/5a8a6c8e4ece6030720fcd586ed63fc0d562b1f1d1eeca4a69516e81fc77/pyproject_fmt-2.31.6-pp311-pypy311_pp73-manylinux_2_28_x86_64.whl", hash = "sha256:e8ad8caa8f7d1a51a0f3a6c7972e745ba57dd7d422c1bdf4547396b5b6b8d4ed", size = 1608371, upload-time = "2026-12-15T02:43:06.463Z" },
     { url = "https://files.pythonhosted.org/packages/75/dd/83804e33beeb1fe06220987c169a81b63b8c56b94c8d03d0da3b4433d5a4/pyproject_fmt-2.31.6-pp311-pypy311_pp80-manylinux_2_28_x86_64.whl", hash = "sha256:00238182c6be05d6e3bebde6f5d77ee9ff0549c7fa72ac52a13560c8b511100f", size = 1608368, upload-time = "2026-12-15T02:43:07.935Z" },
+]
+
+[[package]]
+name = "pyright"
+version = "1.1.414"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nodeenv" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e1/1b/244c7b710031ada80f27e579ec20d28a2285dfc318fed0339866b1047f12/pyright-1.1.414.tar.gz", hash = "sha256:523c0a97c60da6333234955c277730c9cf4f5bd6d5399e7b7d2b0fc5d3599524", size = 4154638, upload-time = "2026-09-10T12:26:53.181Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/ba/18b6e682ead424ad24bcc134339ae5d1b931cd9ae260540592a058a91279/pyright-1.1.414-py3-none-any.whl", hash = "sha256:2a6b4b3298c9eec174c5ed83bd338de6eee82df2992f3e1930e6199d381be36f", size = 6225049, upload-time = "2026-09-10T12:26:51.427Z" },
 ]
 
 [[package]]

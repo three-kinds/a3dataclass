@@ -1,9 +1,13 @@
 import abc
-from typing import Callable, List, Type, Generic, Any, cast
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, Generic, cast
 
 from a3dataclass.errors import ValidationError
+from a3dataclass.fields.utils import T, set_nonempty_kv
 from a3dataclass.validators import ValidatorError
-from a3dataclass.fields.utils import set_nonempty_kv, T
+
+if TYPE_CHECKING:
+    from a3dataclass.dataclass import Dataclass
 
 
 class AbstractField(abc.ABC, Generic[T]):
@@ -12,7 +16,7 @@ class AbstractField(abc.ABC, Generic[T]):
         verbose_name: str | None = None,
         default: T | Callable[[], T] | None = None,
         required: bool = True,
-        validators: List[
+        validators: list[
             Callable[
                 [
                     T,
@@ -26,16 +30,16 @@ class AbstractField(abc.ABC, Generic[T]):
         self._verbose_name = verbose_name
         self._default = default
         self._required = required
-        self._validators = validators or list()
+        self._validators = validators or []
         self._description = description
         # struct
-        self._owner: Type[object] | None = None
+        self._owner: type[object] | None = None
         self._name: str | None = None
 
-    def __set_name__(self, owner: Type[object], name: str):
+    def __set_name__(self, owner: type[object], name: str):
         self.contribute_to_cls(owner, name)
 
-    def contribute_to_cls(self, owner: Type[object], name: str):
+    def contribute_to_cls(self, owner: type[object], name: str):
         self._owner = owner
         self._name = name
 
@@ -46,7 +50,10 @@ class AbstractField(abc.ABC, Generic[T]):
             field_name = ""
         return field_name
 
-    def __get__(self, instance: object, owner: Type[object]) -> T | None:
+    def __get__(self, instance: object | None, owner: type[object]) -> T | None:
+        if instance is None:
+            # Class-level access returns the field itself (e.g. User.name)
+            return cast("T | None", self)
         assert self._name is not None
         value = instance.__dict__.get(self._name)
         if value is None and self._default is not None:
@@ -62,7 +69,7 @@ class AbstractField(abc.ABC, Generic[T]):
         clean_value = self.clean(value)
         assert self._name is not None
         instance.__dict__[self._name] = clean_value
-        setattr(instance, "_has_full_clean", False)
+        cast("Dataclass", instance)._has_full_cleaned = False
 
     def _basic_validate(self, value: Any | None) -> Any | None:
         if value is None and self._required:
@@ -101,18 +108,16 @@ class AbstractField(abc.ABC, Generic[T]):
         raise NotImplementedError()
 
     @abc.abstractmethod
-    def _get_openapi_format(self) -> str:
+    def _get_openapi_format(self) -> str | None:
         raise NotImplementedError()
 
     def is_required(self) -> bool:
         return self._required
 
     def generate_openapi_document(self) -> dict:
-        od = {
-            "type": self._get_json_type(),
-            "format": self._get_openapi_format(),
-        }
+        od = {"type": self._get_json_type()}
 
+        set_nonempty_kv(od, "format", self._get_openapi_format())
         set_nonempty_kv(od, "title", self._verbose_name)
         set_nonempty_kv(od, "description", self._description)
 

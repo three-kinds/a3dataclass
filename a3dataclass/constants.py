@@ -1,5 +1,6 @@
 class JsonType:
     Boolean = "boolean"
+    Integer = "integer"
     String = "string"
     Number = "number"
     Array = "array"
@@ -7,12 +8,8 @@ class JsonType:
 
 
 class OpenAPIFormat:
-    Boolean = "boolean"
-    String = "string"
     Date = "date"
-    Datetime = "datetime"
+    DateTime = "date-time"
     Decimal = "decimal"
-    Object = "object"
     Float = "float"
-    Long = "long"
-    Array = "array"
+    Int64 = "int64"
