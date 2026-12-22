@@ -41,6 +41,8 @@ class TestAbstractField(unittest.TestCase):
 
         self.assertEqual(field.get_field_name(), "name")
         self.assertIs(field._owner, User)
+        # Class-level access returns the field itself
+        self.assertIs(User.name, field)
 
     def test_openapi_document_with_defaults_and_metadata(self):
         class User(models.Dataclass):

@@ -50,7 +50,10 @@ class AbstractField(abc.ABC, Generic[T]):
             field_name = ""
         return field_name
 
-    def __get__(self, instance: object, owner: type[object]) -> T | None:
+    def __get__(self, instance: object | None, owner: type[object]) -> T | None:
+        if instance is None:
+            # Class-level access returns the field itself (e.g. User.name)
+            return cast("T | None", self)
         assert self._name is not None
         value = instance.__dict__.get(self._name)
         if value is None and self._default is not None:

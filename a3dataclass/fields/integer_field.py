@@ -1,3 +1,4 @@
+from decimal import Decimal
 from typing import Any
 
 from a3dataclass import validators
@@ -45,6 +46,12 @@ class IntegerField(AbstractField[int]):
     def _cast_to_python(self, value: int | str) -> int:
         if isinstance(value, int):
             return value
+
+        # Reject floats and decimals silently: int(1.5) == 1 would truncate the value
+        if isinstance(value, float | Decimal):
+            raise ValidationError(
+                self.get_field_name(), f'Value "{value}" is not a valid integer number.'
+            )
 
         try:
             return int(value)

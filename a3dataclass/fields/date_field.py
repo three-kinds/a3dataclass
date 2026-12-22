@@ -11,6 +11,9 @@ class DateField(AbstractField[date]):
         super().__set__(instance, value)
 
     def _cast_to_python(self, value: date | str) -> date:
+        if isinstance(value, datetime):
+            # datetime is a subclass of date: strip the time part
+            return value.date()
         if isinstance(value, date):
             return value
 

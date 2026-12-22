@@ -1,5 +1,5 @@
 import unittest
-from datetime import date
+from datetime import date, datetime
 
 from a3dataclass import errors, models
 
@@ -13,9 +13,10 @@ class TestDateField(unittest.TestCase):
         user = User()
 
         # success
-        for v in ["2021-01-01", date.today()]:
+        for v in ["2021-01-01", date.today(), datetime(2021, 1, 1, 12, 30)]:
             user.birthday = v
             self.assertTrue(isinstance(user.birthday, date))
+            self.assertFalse(isinstance(user.birthday, datetime))
 
         # failed
         with self.assertRaises(errors.ValidationError):

@@ -37,17 +37,18 @@ run.source = [ "a3dataclass" ]
 executor.type = "uv"
 tasks.format.sequence = [ { cmd = "ruff format" }, { cmd = "pyproject-fmt pyproject.toml" } ]
 tasks.format.help = "Format code with ruff, format pyproject.toml"
-tasks.lint.sequence = [ { cmd = "ruff check --fix" }, { cmd = "mypy" } ]
-tasks.lint.help = "Run ruff and mypy checks"
+tasks.lint.sequence = [ { cmd = "ruff check --fix" }, { cmd = "mypy" }, { cmd = "pyright a3dataclass tests" } ]
+tasks.lint.help = "Run ruff, mypy and pyright checks"
 tasks.coverage.sequence = [
   "format",
   "lint",
   { cmd = "coverage erase" },
   { cmd = "coverage run --branch -m unittest discover" },
   { cmd = "coverage html" },
-  { cmd = "python -m webbrowser ./htmlcov/index.html" },
 ]
-tasks.coverage.help = "Format, lint, run tests with coverage, and open the HTML report"
+tasks.coverage.help = "Format, lint, run tests with coverage, and generate the HTML report"
+tasks.coverage-open.cmd = "python -m webbrowser ./htmlcov/index.html"
+tasks.coverage-open.help = "Open the HTML coverage report in a browser"
 tasks.test-py311.cmd = "python -m unittest"
 tasks.test-py311.executor = { isolated = true, python = "3.11", no-group = "dev" }
 tasks.test-py311.help = "Run unit tests on Python 3.11"

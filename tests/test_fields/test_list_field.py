@@ -29,6 +29,18 @@ class TestListField(unittest.TestCase):
             user.score_list = ["1", 1]
         self.assertEqual("score_list[1]: Value is not unique.", str(cm.exception))
 
+    def test_unique_with_unhashable_elements(self):
+        class _User(models.Dataclass):
+            items = models.ListField(models.DictField(), unique=True, required=False)
+
+        user = _User()
+        user.items = [{"a": 1}, {"b": 2}]
+        self.assertEqual(user.items, [{"a": 1}, {"b": 2}])
+
+        with self.assertRaises(errors.ValidationError) as cm:
+            user.items = [{"a": 1}, {"a": 1}]
+        self.assertEqual("items[1]: Value is not unique.", str(cm.exception))
+
     def test_to_json(self):
         score_list = [1, 2]
         user = User()

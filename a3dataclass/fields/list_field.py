@@ -48,14 +48,26 @@ class ListField(AbstractField[list[T]]):
             rl.append(cleaned_value)
 
         if self._unique:
-            all_set = set()
+            seen_list: list[Any] = []
+            seen_set: set[Any] | None = set()
             for i, v in enumerate(rl):
-                if v in all_set:
+                if seen_set is not None:
+                    try:
+                        if v in seen_set:
+                            raise ValidationError(
+                                self.get_field_name(), "Value is not unique.", i
+                            )
+                        seen_set.add(v)
+                        continue
+                    except TypeError:
+                        # Unhashable elements (e.g. dicts): fall back to equality checks
+                        seen_list = list(seen_set)
+                        seen_set = None
+                if any(v == item for item in seen_list):
                     raise ValidationError(
                         self.get_field_name(), "Value is not unique.", i
                     )
-                else:
-                    all_set.add(v)
+                seen_list.append(v)
 
         return rl
 

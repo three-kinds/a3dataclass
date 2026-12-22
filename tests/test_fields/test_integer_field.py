@@ -1,4 +1,5 @@
 import unittest
+from decimal import Decimal
 
 from a3dataclass import errors, models
 
@@ -19,6 +20,11 @@ class TestIntegerField(unittest.TestCase):
         # failed
         with self.assertRaises(errors.ValidationError):
             user.score = "a"
+        # Floats and decimals are rejected instead of being silently truncated
+        with self.assertRaises(errors.ValidationError):
+            user.score = 1.5  # type: ignore
+        with self.assertRaises(errors.ValidationError):
+            user.score = Decimal("1.5")  # type: ignore
 
     def test_choices(self):
         class _User(models.Dataclass):
